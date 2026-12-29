@@ -1,5 +1,6 @@
 name: Aggiorna elenco EiBi
 
+# parte ogni settimana, a mano (Run workflow) o quando cambia uno dei file indicati in paths
 on:
   schedule:
     - cron: "23 5 * * 3" # ogni mercoledì, ora UTC

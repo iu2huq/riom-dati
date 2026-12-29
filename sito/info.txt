@@ -1,0 +1,4 @@
+stagione=b26
+data=2026-12-20
+righe=8966
+sha256=8da6caef72dca81448cea40dccc07c69d441afb794a66b6c11a240ff011feff7

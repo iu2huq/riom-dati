@@ -1,0 +1,70 @@
+name: Aggiorna elenco EiBi
+
+on:
+  schedule:
+    - cron: "23 5 * * 3" # ogni mercoledì, ora UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["sito/**", "aggiorna.py", ".github/workflows/aggiorna.yml"]
+
+# nessun permesso di base: ogni parte ha solo quelli che le servono
+permissions: {}
+
+concurrency:
+  group: aggiorna
+  cancel-in-progress: false
+
+jobs:
+  controlla:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # salva l'elenco nuovo in questo repository
+    outputs:
+      nuovo: ${{ steps.salva.outputs.nuovo }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Scarica e controlla
+        run: python3 aggiorna.py sito
+      - name: Salva se è cambiato
+        id: salva
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sito/eibi.csv sito/info.txt
+          if ! git diff --cached --quiet; then
+            git commit -m "Elenco EiBi aggiornato"
+            git push origin HEAD:main
+            echo "nuovo=si" >> "$GITHUB_OUTPUT"
+          elif [ "$(git log -1 --format=%ct)" -lt "$(date -d '-40 days' +%s)" ]; then
+            # GitHub spegne gli automatismi dei repository fermi da 60 giorni
+            git commit --allow-empty -m "Controllo fatto, elenco invariato"
+            git push origin HEAD:main
+          fi
+
+  pubblica:
+    needs: controlla
+    # a mano o cambiando la pagina privacy si pubblica anche se EiBi non risponde: resta l'elenco di prima
+    if: ${{ !cancelled() && (needs.controlla.outputs.nuovo == 'si' || github.event_name != 'schedule') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write # chiesto da GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.pagina.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: sito
+      - id: pagina
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

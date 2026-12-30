@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Prove di RIOM</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#000;--ink:#fff;--dim:#c4c9cd;--line:#54595c;--sel:#58a0c8;--field:#15181a}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.5 "Istok Web",Verdana,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:0 16px 48px}
+button,.btn{font:700 16px/1.2 "Istok Web",Verdana,sans-serif;color:#fff;min-height:48px;padding:8px 14px;border:1px solid #8a8a8a;border-radius:4px;background:linear-gradient(#787878,#5e5e5e 38%,#424242 72%,#333);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+textarea{width:100%;font:16px/1.45 "Istok Web",Verdana,sans-serif;color:#fff;background:var(--field);border:1px solid #7c8285;border-radius:4px;padding:10px;resize:vertical}
+h2{font-size:22px;line-height:1.2;margin:32px 0 8px}h3{font-size:19px;line-height:1.3;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:linear-gradient(#8b9094,#5b6064);border-bottom:1px solid #a9adb0}
+header div{max-width:760px;margin:auto;padding:14px 16px}
+h1{font-size:32px;line-height:1.05;margin:0}
+.how{margin:18px 0 0;padding:0 0 0 22px}
+</style></head><body>
+<header><div><h1>Prove di RIOM</h1></div></header>
+<main>
+<ol class="how"><li>Aggiorna RIOM alla 0.6.22: la versione si vede in MENU, AIUTO.</li><li>Fai le prove che vuoi, in ordine, e tocca l'esito.</li><li>In fondo manda il riepilogo. Se qualcosa non va, manda anche la segnalazione dall'app.</li></ol>
+<style>
+.t{border-top:1px solid var(--line);padding:18px 0}.t ol{margin:10px 0;padding-left:22px}.t p{margin:8px 0}
+.ok{color:var(--dim)}.warn{border:1px solid #d9b45b;border-radius:4px;padding:8px 12px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.res button{padding:6px 4px}
+.res [aria-pressed=true]{background:var(--sel);color:#000;border-color:var(--sel)}
+label{display:block;color:var(--dim)}
+</style>
+<div id="tests"></div>
+<h2>Manda il riepilogo</h2>
+<p id="count" role="status"></p>
+<style>.send{display:flex;flex-wrap:wrap;gap:8px}.send>*{flex:1 1 200px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--field);border:1px solid var(--line);border-radius:4px;padding:12px;font:15px/1.5 "Istok Web",Verdana,sans-serif}.plain{padding-left:22px;margin:8px 0}</style>
+<label for="more">Altro da dire<textarea id="more" rows="2" maxlength="1500"></textarea></label>
+<pre id="out"></pre>
+<div class="send"><button id="copy">Copia il riepilogo</button><a class="btn" id="mail" target="_blank" rel="noopener">Manda per e-mail</a></div>
+<p>Se la posta non si apre, copia il riepilogo e mandalo a <a href="mailto:riom.support@gmail.com" style="color:#8ccbff">riom.support@gmail.com</a>. Puoi allegare foto e schermate.</p>
+<p class="ok">La pagina non invia niente da sola: gli esiti restano su questo dispositivo finché non li mandi.</p>
+<h2>Con la prossima versione</h2>
+<ul class="plain"><li>Strumento a lancetta: watt, ROS, ALC e COMP con la IC-7610.</li></ul>
+<h2>Già provate sulla IC-7610, funzionano</h2>
+<ul class="plain"><li>Voce, accordo, messaggio CQ a voce, CW.</li><li>Memorie: lettura, richiamo, scrittura e modifica.</li></ul>
+</main>
+<script>
+{
+const T=[
+{g:'IC-7610'},
+{id:'7610 spegnimento',n:'Spegni e riaccendi da RIOM',w:'Nessuno deve usare la radio dal microfono durante la prova.',s:['Collegati e controlla che la radio sia in ricezione.','Tocca il tasto di accensione in alto e conferma. Se RIOM avvisa che poi non potrà riaccenderla, fermati e scrivilo nelle note.','Aspetta 10 secondi, poi riaccendila con lo stesso tasto.','Quando torna l\'ascolto, spegnila ancora.'],e:'L\'app resta aperta tutte e due le volte, la radio si spegne e si riaccende.'},
+{id:'7610 split ascolto',n:'SPLIT senza trasmettere',s:['MAIN selezionato e la stessa antenna su MAIN e SUB.','Sulla seconda pagina dei tasti funzione tieni premuto SPLIT: la trasmissione va 5 kHz sopra, 1 kHz in CW.','Confronta il display della radio con quello di RIOM.','Tocca SPLIT per spegnerlo.'],e:'Ascolto e trasmissione hanno le stesse frequenze sulla radio e in RIOM. Spegnendolo, il SUB torna com\'era. Se puoi, manda una foto della radio e una schermata.'},
+{id:'7610 A/B',n:'A/B',s:['Metti due frequenze diverse su MAIN e SUB.','Tocca A/B, poi toccalo di nuovo.'],e:'MAIN e SUB si scambiano, poi tornano come prima.'},
+{id:'7610 split tx',n:'SPLIT in trasmissione',w:'Solo se la prova SPLIT senza trasmettere è andata bene. Carico fittizio, circa 5 W, con qualcuno vicino alla radio.',s:['Accendi SPLIT.','Trasmetti pochi secondi e guarda la frequenza sulla radio.','Torna in ricezione.'],e:'La radio trasmette sulla frequenza del SUB e torna subito in ricezione. Se RIOM non trasmette, scrivi che cosa dice.'}];
+const R=['Funziona','In parte','Non funziona'],K='riom-prove-1',$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={r:{},n:{},m:''};
+const good=x=>x&&typeof x==='object'&&x.r&&x.n;
+try{const x=JSON.parse(localStorage.getItem(K));if(good(x))S=x}catch{}
+const L=T.filter(t=>t.id);
+$('tests').innerHTML=T.map(t=>t.g?`<h2>${t.g}</h2>`:(i=>`<section class="t"><h3>${esc(t.n)}</h3>${t.w?`<p class="warn">${esc(t.w)}</p>`:''}<ol>${t.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="ok">Deve succedere: ${esc(t.e)}</p><div class="res" role="group" aria-label="Esito: ${esc(t.n)}">${R.map((x,j)=>`<button data-i="${i}" data-j="${j}">${x}</button>`).join('')}</div><label for="n${i}">Note<textarea id="n${i}" data-n="${i}" rows="2" maxlength="1500"></textarea></label></section>`)(L.indexOf(t))).join('');
+const text=()=>{const d=new Date(),done=L.filter(t=>S.r[t.id]!=null||(S.n[t.id]||'').trim());
+  return 'Prove di RIOM 0.6.22, '+d.toLocaleDateString('it-IT')+'\n'+done.map(t=>`\n${t.id}: ${S.r[t.id]!=null?R[S.r[t.id]]:'senza esito'}${(S.n[t.id]||'').trim()?'\nNote: '+S.n[t.id].trim():''}`).join('\n')+(S.m.trim()?'\n\nAltro: '+S.m.trim():'')};
+function show(){
+  document.querySelectorAll('[data-j]').forEach(b=>b.setAttribute('aria-pressed',S.r[L[b.dataset.i].id]===+b.dataset.j));
+  const n=L.filter(t=>S.r[t.id]!=null).length;$('count').textContent=n?`${n} prove su ${L.length} con esito.`:'Tocca un esito e il riepilogo si scrive da solo.';
+  const t=text();$('out').textContent=t;$('mail').href='mailto:riom.support@gmail.com?subject='+encodeURIComponent('Prove di RIOM 0.6.22')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));
+}
+function fill(){L.forEach((t,i)=>$('n'+i).value=S.n[t.id]||'');$('more').value=S.m||'';show()}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}show()};
+$('tests').onclick=e=>{const b=e.target.closest('[data-j]');if(!b)return;const id=L[b.dataset.i].id,j=+b.dataset.j;if(S.r[id]===j)delete S.r[id];else S.r[id]=j;save()};
+$('tests').oninput=e=>{if(e.target.dataset.n){S.n[L[e.target.dataset.n].id]=e.target.value;save()}};
+$('more').oninput=e=>{S.m=e.target.value;save()};
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText(text());b.textContent='Copiato';setTimeout(()=>b.textContent='Copia il riepilogo',1800)}catch{getSelection().selectAllChildren($('out'));$('count').textContent='Copia non riuscita: il testo è selezionato, copialo a mano.'}};
+fill();
+}
+</script></body></html>
